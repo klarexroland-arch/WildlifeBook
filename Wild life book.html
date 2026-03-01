@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wildlife Explorer: A Student Mini-Book (30 “Pages”)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2e;
+      --ink:#e8eefc;
+      --muted:#b9c6e6;
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --line:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 20% 0%, rgba(125,211,252,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(167,139,250,.16), transparent 55%),
+                  var(--bg);
+      color:var(--ink);
+      line-height:1.55;
+    }
+    header{
+      padding:22px 16px;
+      border-bottom:1px solid var(--line);
+      background: rgba(17,27,46,.65);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    .title{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{margin:0;font-size:22px;letter-spacing:.2px}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .btns{display:flex;gap:8px;flex-wrap:wrap}
+    button{
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(125,211,252,.22), rgba(167,139,250,.16));
+      color:var(--ink);
+      padding:9px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button:hover{filter:brightness(1.05)}
+    main{padding:18px 16px 60px}
+    .toc{
+      border:1px solid var(--line);
+      background: rgba(17,27,46,.55);
+      border-radius:14px;
+      padding:14px;
+      margin:18px 0 22px;
+    }
+    .toc h2{margin:0 0 10px;font-size:16px}
+    .toc a{
+      color:var(--accent);
+      text-decoration:none;
+    }
+    .toc a:hover{text-decoration:underline}
+    .toc-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:8px 14px;
+    }
+    .page{
+      border:1px solid var(--line);
+      background: rgba(17,27,46,.5);
+      border-radius:16px;
+      padding:18px;
+      margin:14px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .page h2{
+      margin:0 0 6px;
+      font-size:18px;
+    }
+    .meta{
+      display:flex;gap:10px;flex-wrap:wrap;
+      font-size:12px;color:var(--muted);
+      margin:0 0 10px;
+    }
+    .tag{
+      border:1px solid var(--line);
+      padding:3px 8px;border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .callout{
+      border-left:3px solid var(--accent);
+      padding:10px 12px;
+      background: rgba(125,211,252,.08);
+      border-radius:12px;
+      margin:10px 0;
+      color:var(--ink);
+    }
+    ul{margin:8px 0 8px 18px}
+    li{margin:4px 0}
+    .quiz{
+      border:1px dashed rgba(125,211,252,.45);
+      background: rgba(125,211,252,.06);
+      border-radius:14px;
+      padding:12px;
+      margin-top:12px;
+    }
+    .quiz h3{margin:0 0 8px;font-size:14px}
+    .quiz ol{margin:0 0 0 18px}
+    .small{font-size:13px;color:var(--muted)}
+    footer{
+      border-top:1px solid var(--line);
+      padding:16px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    /* “30 pages” when printing */
+    @media print{
+      header, .toc, .btns, .small.note { display:none !important; }
+      body{ background:#fff; color:#000; }
+      .page{
+        page-break-after: always;
+        break-after: page;
+        background:#fff;
+        border: 1px solid #ccc;
+        box-shadow:none;
+      }
+      .page:last-child{page-break-after:auto}
+      a{color:#000;text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap title">
+      <div>
+        <h1>Wildlife Explorer: A Student Mini-Book</h1>
+        <p class="sub">30 short “pages” you can read on phone or print as a booklet. Focus: real wildlife biology basics.</p>
+      </div>
+      <div class="btns">
+        <button onclick="window.print()">Print / Save as PDF</button>
+        <button onclick="toggleAllAnswers()">Show/Hide Answer Keys</button>
+        <button onclick="jumpToRandomPage()">Random Page</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toc" id="toc">
+      <h2>Table of Contents</h2>
+      <div class="toc-grid">
+        <a href="#p1">1. What Wildlife Biology Really Is</a>
+        <a href="#p2">2. Scientist Mindset</a>
+        <a href="#p3">3. Safety & Ethics</a>
+        <a href="#p4">4. Observation Skills</a>
+        <a href="#p5">5. Field Notes Like a Pro</a>
+        <a href="#p6">6. Species ID Basics</a>
+        <a href="#p7">7. Taxonomy Ladder (Phylum→Species)</a>
+        <a href="#p8">8. Vertebrates vs Invertebrates</a>
+        <a href="#p9">9. Symmetry & Body Plans</a>
+        <a href="#p10">10. Habitats & Niches</a>
+        <a href="#p11">11. Food Webs</a>
+        <a href="#p12">12. Adaptations</a>
+        <a href="#p13">13. Animal Behavior</a>
+        <a href="#p14">14. Population Basics</a>
+        <a href="#p15">15. Sampling in the Field</a>
+        <a href="#p16">16. Camera Traps (Concepts)</a>
+        <a href="#p17">17. Tracks & Signs</a>
+        <a href="#p18">18. Biodiversity</a>
+        <a href="#p19">19. Endangered Species</a>
+        <a href="#p20">20. Conservation Tools</a>
+        <a href="#p21">21. Invasive Species</a>
+        <a href="#p22">22. Diseases & Wildlife Health</a>
+        <a href="#p23">23. Climate & Wildlife</a>
+        <a href="#p24">24. Marine Wildlife Basics</a>
+        <a href="#p25">25. Forest & Urban Wildlife</a>
+        <a href="#p26">26. Data & Simple Graph Thinking</a>
+        <a href="#p27">27. Mini Research Project Guide</a>
+        <a href="#p28">28. Wildlife Careers</a>
+        <a href="#p29">29. Study Plan (1 Week)</a>
+        <a href="#p30">30. Final Practice Quiz</a>
+      </div>
+      <p class="small note">Tip: scroll like a book. Or press <b>Print / Save as PDF</b> to get real pages.</p>
+    </div>
+
+    <!-- PAGE 1 -->
+    <section class="page" id="p1" data-page="1">
+      <h2>1) What Wildlife Biology Really Is</h2>
+      <div class="meta"><span class="tag">Core Idea</span><span class="tag">Big Picture</span></div>
+      <p><b>Wildlife biology</b> is the study of wild animals and how they interact with their environment. It’s not only naming animals—it’s answering questions like:</p>
+      <ul>
+        <li>Why is this species found here and not there?</li>
+        <li>What does it eat, and what eats it?</li>
+        <li>How does it reproduce and survive different seasons?</li>
+        <li>How do humans affect its habitat?</li>
+      </ul>
+      <div class="callout"><b>Remember:</b> Wildlife biology = animals + habitat + behavior + populations + conservation.</div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="p2" data-page="2">
+      <h2>2) Scientist Mindset</h2>
+      <div class="meta"><span class="tag">Thinking Skills</span></div>
+      <p>Scientists don’t just “believe” things—they <b>test</b> ideas. The usual cycle:</p>
+      <ul>
+        <li><b>Observe:</b> You notice something (e.g., geckos appear more at night).</li>
+        <li><b>Question:</b> Why?</li>
+        <li><b>Hypothesis:</b> A testable guess (e.g., “more insects at night”).</li>
+        <li><b>Collect data:</b> Count insects and gecko sightings.</li>
+        <li><b>Conclusion:</b> Does the data support your hypothesis?</li>
+      </ul>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>What makes a hypothesis “testable”?</li>
+          <li>Is “Geckos are cool” a good hypothesis? Why/why not?</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+          <p><b>Answer key:</b> (1) It can be checked with observations or measurements. (2) No—it's an opinion, not testable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="p3" data-page="3">
+      <h2>3) Safety & Ethics</h2>
+      <div class="meta"><span class="tag">Field Rules</span><span class="tag">Respect Wildlife</span></div>
+      <p>Good wildlife work protects <b>you</b> and the animals.</p>
+      <ul>
+        <li>Don’t handle wild animals unless trained and permitted.</li>
+        <li>Keep distance. Stress can harm animals even without touching them.</li>
+        <li>Leave nests, eggs, and dens alone.</li>
+        <li>Follow local laws and protected-area rules.</li>
+      </ul>
+      <div class="callout"><b>Ethics rule:</b> “Collect data with the least harm possible.”</div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="p4" data-page="4">
+      <h2>4) Observation Skills</h2>
+      <div class="meta"><span class="tag">Fieldcraft</span></div>
+      <p>Wildlife biology starts with noticing details:</p>
+      <ul>
+        <li><b>Time:</b> day/night, tide, season, weather.</li>
+        <li><b>Microhabitat:</b> under rocks, near water, tree bark, grass edges.</li>
+        <li><b>Behavior:</b> feeding, resting, fleeing, calling.</li>
+      </ul>
+      <p class="small">Pro tip: Sit quietly for 5 minutes before recording. Animals appear when you stop moving.</p>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page" id="p5" data-page="5">
+      <h2>5) Field Notes Like a Pro</h2>
+      <div class="meta"><span class="tag">Data</span><span class="tag">Documentation</span></div>
+      <p>Good notes are specific. Use a simple format:</p>
+      <ul>
+        <li><b>Date & time</b></li>
+        <li><b>Location</b> (general area is fine)</li>
+        <li><b>Weather</b></li>
+        <li><b>Species</b> (or “unknown bird sp.”)</li>
+        <li><b>Count</b> (how many?)</li>
+        <li><b>Behavior</b></li>
+      </ul>
+      <div class="callout"><b>Example note:</b> “Mar 1, 6:10 PM, near streetlight: 2 geckos hunting moths; one chased the other away.”</div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page" id="p6" data-page="6">
+      <h2>6) Species ID Basics</h2>
+      <div class="meta"><span class="tag">Identification</span></div>
+      <p>To identify an animal, focus on:</p>
+      <ul>
+        <li><b>Shape</b> (body outline)</li>
+        <li><b>Pattern</b> (spots, stripes)</li>
+        <li><b>Movement</b> (hop, slither, glide, flutter)</li>
+        <li><b>Sound</b> (calls can be a key ID clue)</li>
+      </ul>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>Why can “movement style” help identify animals?</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+          <p><b>Answer key:</b> Many species move in unique ways (e.g., slithering vs hopping), even if colors are similar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section class="page" id="p7" data-page="7">
+      <h2>7) Taxonomy Ladder (Phylum → Species)</h2>
+      <div class="meta"><span class="tag">Classification</span></div>
+      <p>Main ladder (big → small):</p>
+      <div class="callout">
+        <b>Kingdom → Phylum → Subphylum → Class → Order → Family → Genus → Species</b>
+      </div>
+      <p>Example (human):</p>
+      <ul>
+        <li>Phylum: <b>Chordata</b></li>
+        <li>Subphylum: <b>Vertebrata</b></li>
+        <li>Class: <b>Mammalia</b></li>
+        <li>Order: <b>Primates</b></li>
+        <li>Genus/Species: <b>Homo sapiens</b></li>
+      </ul>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section class="page" id="p8" data-page="8">
+      <h2>8) Vertebrates vs Invertebrates</h2>
+      <div class="meta"><span class="tag">Body Plan</span></div>
+      <p><b>Vertebrates</b> have a backbone (subphylum <b>Vertebrata</b>, inside phylum <b>Chordata</b>).</p>
+      <p><b>Invertebrates</b> have no backbone and belong to many phyla (Arthropoda, Mollusca, etc.). “Invertebrates” is an umbrella term, not a single phylum.</p>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>Octopus: vertebrate or invertebrate?</li>
+          <li>Frog: vertebrate or invertebrate?</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+          <p><b>Answer key:</b> Octopus = invertebrate (Mollusca). Frog = vertebrate (Chordata → Vertebrata).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9 -->
+    <section class="page" id="p9" data-page="9">
+      <h2>9) Symmetry & Body Plans</h2>
+      <div class="meta"><span class="tag">Anatomy</span></div>
+      <ul>
+        <li><b>Asymmetrical:</b> no clear symmetry (sponges / Porifera).</li>
+        <li><b>Radial symmetry:</b> parts arranged around a center (jellyfish / Cnidaria; adult echinoderms).</li>
+        <li><b>Bilateral symmetry:</b> left/right sides (most animals like insects, fish, humans).</li>
+      </ul>
+      <div class="callout"><b>Trick:</b> Echinoderms are often bilateral as larvae, radial as adults.</div>
+    </section>
+
+    <!-- PAGE 10 -->
+    <section class="page" id="p10" data-page="10">
+      <h2>10) Habitats & Niches</h2>
+      <div class="meta"><span class="tag">Ecology</span></div>
+      <p><b>Habitat</b> = where an organism lives (forest, river, coral reef).</p>
+      <p><b>Niche</b> = its role (what it eats, when it’s active, how it avoids predators).</p>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>Gecko habitat vs niche: give one example each.</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+          <p><b>Answer key:</b> Habitat: house walls/trees. Niche: insect hunter at night near lights.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 11 -->
+    <section class="page" id="p11" data-page="11">
+      <h2>11) Food Webs</h2>
+      <div class="meta"><span class="tag">Ecology</span></div>
+      <p>Food webs show energy flow:</p>
+      <ul>
+        <li><b>Producers:</b> plants, algae</li>
+        <li><b>Consumers:</b> herbivores, carnivores, omnivores</li>
+        <li><b>Decomposers:</b> fungi, bacteria</li>
+      </ul>
+      <div class="callout"><b>Rule:</b> Many food chains connect into a food web.</div>
+    </section>
+
+    <!-- PAGE 12 -->
+    <section class="page" id="p12" data-page="12">
+      <h2>12) Adaptations</h2>
+      <div class="meta"><span class="tag">Evolution</span></div>
+      <p>Adaptations are traits that help survival and reproduction.</p>
+      <ul>
+        <li><b>Structural:</b> claws, beaks, camouflage</li>
+        <li><b>Behavioral:</b> hunting at night, migration</li>
+        <li><b>Physiological:</b> venom, antifreeze proteins (some cold animals)</li>
+      </ul>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>Give 1 adaptation of a gecko.</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+          <p><b>Answer key:</b> Toe pads for climbing; night activity; tail drop to escape predators (some species).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 13 -->
+    <section class="page" id="p13" data-page="13">
+      <h2>13) Animal Behavior</h2>
+      <div class="meta"><span class="tag">Ethology</span></div>
+      <p>Behavior is often about survival:</p>
+      <ul>
+        <li><b>Foraging:</b> how an animal searches for food</li>
+        <li><b>Territory:</b> defending space/resources</li>
+        <li><b>Mating displays:</b> calls, colors, dances</li>
+        <li><b>Social behavior:</b> living in groups, cooperation</li>
+      </ul>
+    </section>
+
+    <!-- PAGE 14 -->
+    <section class="page" id="p14" data-page="14">
+      <h2>14) Population Basics</h2>
+      <div class="meta"><span class="tag">Math-lite</span><span class="tag">Conservation</span></div>
+      <p>A population = individuals of the same species in an area.</p>
+      <ul>
+        <li><b>Births + immigration</b> increase populations.</li>
+        <li><b>Deaths + emigration</b> decrease populations.</li>
+        <li><b>Carrying capacity</b> = maximum population the habitat can support.</li>
+      </ul>
+    </section>
+
+    <!-- PAGE 15 -->
+    <section class="page" id="p15" data-page="15">
+      <h2>15) Sampling in the Field</h2>
+      <div class="meta"><span class="tag">Methods</span></div>
+      <p>Scientists often can’t count every animal. They sample:</p>
+      <ul>
+        <li><b>Transects:</b> walk a line and record sightings</li>
+        <li><b>Quadrats:</b> sample a square area (good for plants/insects)</li>
+        <li><b>Point counts:</b> stand still and count birds by sight/sound</li>
+      </ul>
+      <div class="callout"><b>Goal:</b> Use consistent methods so data is comparable over time.</div>
+    </section>
+
+    <!-- PAGE 16 -->
+    <section class="page" id="p16" data-page="16">
+      <h2>16) Camera Traps (Concepts)</h2>
+      <div class="meta"><span class="tag">Tech</span></div>
+      <p>Camera traps are motion-activated cameras used to detect shy animals.</p>
+      <ul>
+        <li>They reduce human disturbance.</li>
+        <li>They can estimate activity times (day vs night).</li>
+        <li>They help confirm species presence.</li>
+      </ul>
+      <p class="small">You don’t need a camera trap to practice: you can still do observation logs.</p>
+    </section>
+
+    <!-- PAGE 17 -->
+    <section class="page" id="p17" data-page="17">
+      <h2>17) Tracks & Signs</h2>
+      <div class="meta"><span class="tag">Fieldcraft</span></div>
+      <p>Wildlife evidence without seeing the animal:</p>
+      <ul>
+        <li><b>Tracks:</b> footprints, claw marks</li>
+        <li><b>Scat:</b> droppings (shows diet)</li>
+        <li><b>Feathers/fur:</b> clues to species</li>
+        <li><b>Feeding signs:</b> chewed leaves, broken shells</li>
+      </ul>
+      <div class="callout"><b>Rule:</b> Observe, photograph, record—don’t disturb nests/dens.</div>
+    </section>
+
+    <!-- PAGE 18 -->
+    <section class="page" id="p18" data-page="18">
+      <h2>18) Biodiversity</h2>
+      <div class="meta"><span class="tag">Ecology</span></div>
+      <p>Biodiversity includes:</p>
+      <ul>
+        <li><b>Species diversity</b> (how many species)</li>
+        <li><b>Genetic diversity</b> (variation within a species)</li>
+        <li><b>Ecosystem diversity</b> (different habitats)</li>
+      </ul>
+      <p>Higher biodiversity often means a more resilient ecosystem.</p>
+    </section>
+
+    <!-- PAGE 19 -->
+    <section class="page" id="p19" data-page="19">
+      <h2>19) Endangered Species</h2>
+      <div class="meta"><span class="tag">Conservation</span></div>
+      <p>Species become threatened due to:</p>
+      <ul>
+        <li>Habitat loss</li>
+        <li>Overhunting/overfishing</li>
+        <li>Pollution</li>
+        <li>Invasive species</li>
+        <li>Climate change</li>
+      </ul>
+      <div class="callout"><b>Conservation starts with data:</b> you can’t protect what you don’t measure.</div>
+    </section>
+
+    <!-- PAGE 20 -->
+    <section class="page" id="p20" data-page="20">
+      <h2>20) Conservation Tools</h2>
+      <div class="meta"><span class="tag">Solutions</span></div>
+      <ul>
+        <li><b>Protected areas:</b> parks, reserves</li>
+        <li><b>Habitat restoration:</b> replanting, removing trash</li>
+        <li><b>Wildlife corridors:</b> safe routes between habitats</li>
+        <li><b>Education:</b> local awareness and community support</li>
+      </ul>
+    </section>
+
+    <!-- PAGE 21 -->
+    <section class="page" id="p21" data-page="21">
+      <h2>21) Invasive Species</h2>
+      <div class="meta"><span class="tag">Ecology</span></div>
+      <p>Invasive species are organisms introduced to a new area that spread and cause harm.</p>
+      <ul>
+        <li>They can outcompete native species.</li>
+        <li>They can change habitats and food webs.</li>
+      </ul>
+      <div class="quiz">
+        <h3>Quick Check</h3>
+        <ol>
+          <li>Why can invasives reduce biodiversity?</li>
+        </ol>
+        <div class="small answer" style="display:none;">
+  
